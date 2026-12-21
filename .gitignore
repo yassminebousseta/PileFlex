@@ -1,0 +1,21 @@
+# Environnement Python local (recréé par Lancer_PileFlex_Windows.bat)
+.venv/
+venv/
+env/
+
+# Caches Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets Streamlit (ne jamais publier)
+.streamlit/secrets.toml
+
+# Fichiers générés et fichiers système
+Rapport_PileFlex*.pdf
+Resultats_PileFlex*.xlsx
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

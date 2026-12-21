@@ -1,0 +1,8 @@
+# Thème clair imposé : le style de l'application (titres bleu foncé,
+# panneau latéral sombre) est prévu pour un fond clair.
+[theme]
+base = "light"
+primaryColor = "#1f5f8b"
+
+[browser]
+gatherUsageStats = false

@@ -41,12 +41,12 @@ streamlit run app.py
   - **Calcul élastique** : facteurs d'encastrement (fig. 9-6) et rigidités FHWA (fig. 9-5),
     déplacements, rotation, tassements et période propre, puis effet du second ordre P-Delta
     (moments, rotations et déplacements au 2e ordre), avec les figures associées.
-  - **Calcul plastique** : déplacements et rotations par rigidités sécantes (Mohr–Coulomb),
-    comparaison avec le calcul élastique FHWA.
   - **Vérification de la rupture** : excentricité, contraintes, portance, glissement, renversement,
     capacités ultimes, cercles de Mohr.
   - **Rapport et exports** : rapport PDF complet (tableaux et figures) et classeur Excel (une feuille par tableau).
-- Les sols sont nommés d'après leur module (`Sol E20`, `Sol E50`…).
+- Quatre sols sont étudiés. Ils sont définis par leur vitesse de cisaillement Vs, et les modules
+  Gmax et Es en sont déduits automatiquement. Ils sont nommés d'après cette vitesse
+  (`Sol 1 (Vs = 65 m/s)`, `Sol 2 (Vs = 102 m/s)`…).
 
 ## 6. Fidélité au notebook
 Le moteur de calcul reprend les formules du notebook à l'identique. Il a été comparé au notebook
@@ -63,9 +63,47 @@ Cette application est une conversion du notebook, pas une certification du modè
 - confirmer les facteurs FHWA et leur domaine d'application ;
 - vérifier les formules de portance, les surfaces effectives et les coefficients de sécurité ;
 - vérifier le calcul des masses sismiques et de la période ;
-- noter que la partie Mohr–Coulomb en déplacement/rotation utilise une dégradation sécante simplifiée des rigidités FHWA et n'est pas une résolution élastoplastique complète ;
+- noter que l'application ne fait aucun calcul élastoplastique : les déplacements et rotations viennent uniquement du calcul élastique FHWA, et Mohr–Coulomb ne sert qu'aux vérifications de rupture ;
 - noter les choix repris tels quels du notebook : Hult utilise l'aire B·L diminuée de la section de la pile, le facteur d'interface Rinter n'est pas utilisé, et c' et φ' sont communs aux trois sols ;
 - faire valider les résultats par un ingénieur géotechnicien/structure et les confronter aux normes applicables et aux données du site.
 
-## 8. Déploiement en ligne
-Pour rendre l'application accessible par un lien public, il faudra déployer le dossier sur un hébergeur compatible Streamlit (par exemple Streamlit Community Cloud) et relier un dépôt Git. Le lancement local ci-dessus fonctionne sans cette étape.
+## 8. Déploiement en ligne (Streamlit Community Cloud)
+Le dossier `PileFlex` est prêt à être publié tel quel. Il contient :
+- `requirements.txt` : les bibliothèques à installer, avec des plages de versions testées ;
+- `.streamlit/config.toml` : impose le thème clair, pour lequel le style de l'application est prévu ;
+- `.gitignore` : empêche de publier l'environnement local `.venv`, les caches et les secrets.
+
+Le lancement local décrit plus haut fonctionne sans cette étape.
+
+### Étape 1 — Mettre le code sur GitHub
+1. Créer un compte gratuit sur <https://github.com> si besoin.
+2. Créer un nouveau dépôt (bouton **New**), par exemple `pileflex`, **sans** README ni `.gitignore`
+   (ils existent déjà dans le dossier). Un dépôt public suffit pour Streamlit Community Cloud.
+3. Envoyer le contenu du dossier `PileFlex` à la racine du dépôt (pas le dossier parent), avec Git :
+   ```bash
+   git init -b main
+   git add .
+   git commit -m "PileFlex - première version"
+   git remote add origin https://github.com/<votre-compte>/pileflex.git
+   git push -u origin main
+   ```
+   Sans Git, on peut aussi utiliser **Add file → Upload files** sur la page du dépôt et y déposer
+   `app.py`, `requirements.txt`, `README.md`, `Lancer_PileFlex_Windows.bat`, `.gitignore` et le
+   dossier `.streamlit` (surtout pas `.venv`).
+
+### Étape 2 — Déployer sur Streamlit Community Cloud
+1. Aller sur <https://share.streamlit.io> et se connecter avec le compte GitHub.
+2. Cliquer sur **Create app**, puis choisir de déployer une application depuis GitHub.
+3. Renseigner :
+   - **Repository** : `<votre-compte>/pileflex`
+   - **Branch** : `main`
+   - **Main file path** : `app.py`
+   - **App URL** : le nom souhaité, par exemple `pileflex` (l'adresse sera alors `https://pileflex.streamlit.app` si ce nom est libre).
+4. Dans **Advanced settings**, choisir **Python 3.12**.
+5. Cliquer sur **Deploy**. La première installation prend quelques minutes, puis l'application s'ouvre
+   à son adresse publique, que l'on peut partager.
+
+### Mises à jour et mise en veille
+- Chaque nouveau `git push` (ou fichier modifié sur GitHub) redéploie l'application automatiquement.
+- Sans visite pendant plusieurs jours, l'application gratuite se met en veille : le premier visiteur
+  clique sur le bouton de réveil et attend environ une minute.
